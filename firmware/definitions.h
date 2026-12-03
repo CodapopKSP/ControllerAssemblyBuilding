@@ -130,7 +130,7 @@ bool keyboardEmulation = false;
   byte Throttle[3] = {};
   byte Util_Nav_Ctrl[1] = {};
   byte Util_Time_Ctrl[1] = {};
-  byte Analog[8] = {};
+  byte Analog[9] = {};
   byte Rotation_Throttle[9] = {};
 
   byte Action_Dspl[2] = {};

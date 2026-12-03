@@ -126,12 +126,12 @@ void Analog_Action() {
     
   } else {
     // Yaw (axis2), Pitch (axis1), Roll (axis0)
-    setAnalogAxisKey(Analog_axis2, deadZone_max, true, Analog_Twist_Right, Analog_flag[7]);
-    setAnalogAxisKey(Analog_axis2, deadZone_min, false, Analog_Twist_Left, Analog_flag[8]);
-    setAnalogAxisKey(Analog_axis1, deadZone_max, true, Analog_Forward, Analog_flag[9]);
-    setAnalogAxisKey(Analog_axis1, deadZone_min, false, Analog_Backward, Analog_flag[10]);
-    setAnalogAxisKey(Analog_axis0, deadZone_max, true, Analog_Left, Analog_flag[11]);
-    setAnalogAxisKey(Analog_axis0, deadZone_min, false, Analog_Right, Analog_flag[12]);
+    setKey(Analog_axis2 > keyboardEmulation_threshold, Analog_Twist_Right, Analog_flag[7]);
+    setKey(Analog_axis2 < -keyboardEmulation_threshold, Analog_Twist_Left, Analog_flag[8]);
+    setKey(Analog_axis1 > keyboardEmulation_threshold, Analog_Backward, Analog_flag[9]);
+    setKey(Analog_axis1 < -keyboardEmulation_threshold, Analog_Forward, Analog_flag[10]);
+    setKey(Analog_axis0 > keyboardEmulation_threshold, Analog_Left, Analog_flag[11]);
+    setKey(Analog_axis0 < -keyboardEmulation_threshold, Analog_Right, Analog_flag[12]);
   }
 }
 
